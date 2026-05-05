@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Youtube } from 'lucide-react';
+import logo from '../public/logo.png';
 
 export default function Footer() {
   return (
@@ -11,9 +12,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-8 border-b border-white/5 pb-16">
           <div className="col-span-1 flex flex-col items-start gap-8">
-            <div className="flex flex-col items-start gap-0">
-              <span className="font-display text-2xl tracking-[0.3em] text-wood-50 leading-none font-light">DƯƠNG HÒA</span>
-              <span className="font-body text-[10px] tracking-[0.5em] text-wood-400 mt-1 uppercase">Villas & Resort</span>
+            <div className="flex flex-col items-start gap-6">
+              <img src={logo} alt="Dương Hòa Villas Logo" className="w-16 h-16 object-contain rounded-full" />
+              <div className="flex flex-col items-start gap-0">
+                <span className="font-display text-2xl tracking-[0.3em] text-wood-50 leading-none font-light">DƯƠNG HÒA</span>
+                <span className="font-body text-[10px] tracking-[0.5em] text-wood-400 mt-1 uppercase">Villas & Resort</span>
+              </div>
             </div>
             <p className="text-white/20 font-body text-xs leading-relaxed max-w-xs uppercase tracking-widest">
               Nơi tinh hoa hội tụ. Chuẩn mực sống sang trọng mới giữa đại ngàn.

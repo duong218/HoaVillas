@@ -26,6 +26,17 @@ export default function HeroSection() {
     }
   };
 
+  const scrollToCollection = () => {
+    if (window.lenis) {
+      window.lenis.scrollTo('#collection');
+    } else {
+      const collectionSection = document.getElementById('collection');
+      if (collectionSection) {
+        collectionSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <section className="relative min-h-screen w-full overflow-hidden flex flex-col noise-overlay">
       {/* LAYER Z-0: VIDEO & FALLBACK */}
@@ -96,7 +107,10 @@ export default function HeroSection() {
               transition={{ duration: 1, delay: 0.9 }}
               className="flex flex-wrap gap-6 items-center"
             >
-              <button className="bg-wood-400 hover:bg-wood-500 text-white px-10 py-5 rounded-sm font-body tracking-[0.2em] transition-all transform hover:-translate-y-1 active:scale-95 text-xs gold-glow uppercase">
+              <button
+                onClick={scrollToCollection}
+                className="bg-wood-400 hover:bg-wood-500 text-white px-10 py-5 rounded-sm font-body tracking-[0.2em] transition-all transform hover:-translate-y-1 active:scale-95 text-xs gold-glow uppercase"
+              >
                 {HERO_CONTENT.ctaButton}
               </button>
               {PROJECT_VIDEO_URL && (

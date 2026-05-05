@@ -25,6 +25,8 @@ const ZaloIcon = ({ size = 18 }) => (
   </svg>
 );
 
+import logo from '../public/logo.png';
+
 const PHONE_NUMBER = import.meta.env.VITE_PHONE_NUMBER || '+84-xxx-xxx-xxxx';
 const ZALO_URL = `https://zalo.me/${import.meta.env.VITE_ZALO_OA_ID || 'ZALO_OA_ID'}`;
 
@@ -85,23 +87,26 @@ export default function StickyCTA() {
 
               {/* Brand + tagline */}
               <div className="hidden md:flex items-center gap-4 min-w-0">
-                <span className="font-display text-xl tracking-[0.15em] text-wood-50 whitespace-nowrap">
-                  🏡 Dương Hòa Villas
-                </span>
+                <div className="flex items-center gap-2">
+                  <img src={logo} alt="Logo" className="w-6 h-6 object-contain rounded-full" />
+                  <span className="font-display text-lg tracking-[0.15em] text-wood-50 whitespace-nowrap">
+                    DƯƠNG HÒA
+                  </span>
+                </div>
                 <span className="text-wood-300 text-xs font-body tracking-wider whitespace-nowrap">
                   Từ 8,5 tỷ · Ưu đãi T6
                 </span>
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex w-full md:w-auto gap-3">
+              <div className="flex w-full md:w-auto gap-2 md:gap-3">
                 <a
                   href={`tel:${PHONE_NUMBER.replace(/[\s\-]/g, '')}`}
                   onClick={() => trackEvent.allContact()}
-                  className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-wood-400 text-wood-400 hover:bg-wood-400 hover:text-white text-xs font-body tracking-[0.15em] uppercase transition-all active:scale-95"
+                  className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 md:px-6 py-3 rounded-full border border-wood-400 text-wood-400 hover:bg-wood-400 hover:text-white text-[10px] md:text-xs font-body tracking-wider md:tracking-[0.15em] uppercase transition-all active:scale-95"
                 >
                   <Phone size={14} />
-                  <span>Gọi Ngay</span>
+                  <span className="whitespace-nowrap">Gọi Ngay</span>
                 </a>
 
                 <a
@@ -109,11 +114,18 @@ export default function StickyCTA() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent.allContact()}
-                  className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0068FF] hover:bg-[#0055DD] text-white text-xs font-body tracking-[0.15em] uppercase transition-all active:scale-95"
+                  className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 md:px-6 py-3 rounded-full bg-[#0068FF] hover:bg-[#0055DD] text-white text-[10px] md:text-xs font-body tracking-wider md:tracking-[0.15em] uppercase transition-all active:scale-95"
                 >
                   <ZaloIcon size={16} />
-                  <span>Zalo</span>
+                  <span className="whitespace-nowrap">Zalo</span>
                 </a>
+
+                <button
+                  onClick={() => window.lenis ? window.lenis.scrollTo('#contact') : document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 md:px-6 py-3 rounded-full bg-wood-400 hover:bg-wood-500 text-white text-[10px] md:text-xs font-body tracking-wider md:tracking-[0.15em] uppercase transition-all active:scale-95"
+                >
+                  <span className="whitespace-nowrap">Nhận Tư Vấn</span>
+                </button>
               </div>
 
               {/* Close button */}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Check } from 'lucide-react';
 
@@ -45,7 +46,30 @@ export function VillaCard({ villa, index, onClick }) {
 }
 
 export function VillaDetailModal({ villa, isOpen, onClose }) {
+  useEffect(() => {
+    if (isOpen && window.lenis) {
+      window.lenis.stop();
+    } else if (window.lenis) {
+      window.lenis.start();
+    }
+    
+    return () => {
+      if (window.lenis) window.lenis.start();
+    };
+  }, [isOpen]);
+
   if (!isOpen || !villa) return null;
+
+  const handleCTA = () => {
+    onClose();
+    setTimeout(() => {
+      if (window.lenis) {
+        window.lenis.scrollTo('#contact');
+      } else {
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 300); // Wait for modal close animation
+  };
 
   return (
     <AnimatePresence>
@@ -123,10 +147,7 @@ export function VillaDetailModal({ villa, isOpen, onClose }) {
             </div>
 
             <button
-              onClick={() => {
-                onClose();
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={handleCTA}
               className="w-full bg-wood-400 hover:bg-wood-500 text-white py-5 rounded-2xl font-body tracking-[0.4em] text-xs uppercase transition-all shadow-xl shadow-wood-400/20 active:scale-95"
             >
               ĐẶT LỊCH THAM QUAN NGAY

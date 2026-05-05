@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { VillaCard, VillaDetailModal } from './VillaCard';
-import { VILLAS } from '../data/constants';
+import { useVillas } from '../hooks/useVillas';
 
 export default function VillaCollection() {
+  const { data: villas, loading } = useVillas();
   const [showMore, setShowMore] = useState(false);
   const [selectedVilla, setSelectedVilla] = useState(null);
 
-  const displayedVillas = showMore ? VILLAS : VILLAS.slice(0, 3);
+  const displayedVillas = showMore ? villas : villas.slice(0, 3);
 
   return (
-    <section className="py-24 md:py-32 bg-wood-900 overflow-hidden">
+    <section id="collection" className="py-24 md:py-32 bg-wood-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative mb-24">
           <span className="absolute -top-20 -left-8 text-[180px] font-display text-white/5 select-none pointer-events-none tracking-tighter">01</span>
@@ -20,20 +21,36 @@ export default function VillaCollection() {
           </div>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {displayedVillas.map((villa, idx) => (
-              <VillaCard
-                key={villa.name}
-                villa={villa}
-                index={idx}
-                onClick={() => setSelectedVilla(villa)}
-              />
+        {loading ? (
+          /* Loading Skeleton */
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="bg-wood-800 rounded-3xl overflow-hidden animate-pulse">
+                <div className="aspect-[4/5] bg-white/5" />
+                <div className="p-8 space-y-4">
+                  <div className="h-2 w-20 bg-white/5 rounded" />
+                  <div className="h-8 w-40 bg-white/5 rounded" />
+                  <div className="h-4 w-32 bg-white/5 rounded" />
+                </div>
+              </div>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <AnimatePresence mode="popLayout">
+              {displayedVillas.map((villa, idx) => (
+                <VillaCard
+                  key={villa.name}
+                  villa={villa}
+                  index={idx}
+                  onClick={() => setSelectedVilla(villa)}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
 
-        {!showMore && (
+        {!showMore && villas.length > 3 && !loading && (
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}

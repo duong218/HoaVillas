@@ -10,6 +10,7 @@
   <meta name="description" content="Dương Hòa Villas – Dự án villa nghỉ dưỡng cao cấp, thiết kế hòa quyện thiên nhiên. 12 villa từ 350–600m², hồ bơi riêng, sổ đỏ lâu dài. Chỉ cách trung tâm 30 phút." />
   <meta name="keywords" content="villa nghỉ dưỡng, bất động sản cao cấp, Dương Hòa Villas, mua villa, đầu tư bất động sản" />
   <link rel="canonical" href="https://duonghoa-villas.vn/" />
+  <link rel="icon" type="image/png" href="/src/public/logo.png" />
 
   <!-- Open Graph (Facebook / Zalo share) -->
   <meta property="og:type" content="website" />
@@ -135,6 +136,33 @@
     src="https://www.facebook.com/tr?id=REPLACE_WITH_FACEBOOK_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
 
   <div id="root"></div>
+  
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script> 
+  <script>
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    })
+
+    function raf(time) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+
+    requestAnimationFrame(raf)
+    
+    // Add lenis to window to allow interaction from other scripts if needed
+    window.lenis = lenis;
+  </script>
+
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

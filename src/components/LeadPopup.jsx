@@ -3,14 +3,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Gift, Shield, ChevronDown, CheckCircle } from 'lucide-react';
 import { sendLead, isValidPhone, isValidEmail } from '../utils/sendLead';
 import { trackEvent } from '../utils/tracking';
-import { VILLAS } from '../data/constants';
-
-const VILLA_OPTIONS = [
-  ...VILLAS.map(villa => `${villa.name} – ${villa.area.replace(/\s+/g, '')}`),
-  'Chưa quyết định',
-];
+import { useVillas } from '../hooks/useVillas';
 
 export default function LeadPopup() {
+  const { data: villas } = useVillas();
+
+  const villaOptions = [
+    ...villas.map(villa => `${villa.name} – ${villa.area.replace(/\s+/g, '')}`),
+    'Chưa quyết định',
+  ];
   const [open, setOpen] = useState(false);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -254,7 +255,7 @@ export default function LeadPopup() {
                           <option value="" className="bg-wood-900">
                             Loại villa quan tâm
                           </option>
-                          {VILLA_OPTIONS.map((opt) => (
+                          {villaOptions.map((opt) => (
                             <option key={opt} value={opt} className="bg-wood-900">
                               {opt}
                             </option>
